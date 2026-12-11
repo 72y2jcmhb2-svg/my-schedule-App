@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --surface2: #f7f9fb;
+  --ink: #14212e;
+  --muted: #5d6d7c;
+  --line: #e2e7ed;
+  --teal: #2f6d8a;
+  --teal-strong: #1f5570;
+  --teal-soft: #e3eef4;
+  --saffron: #d98b1f;
+  --saffron-soft: #faf0de;
+  --red: #b4443a;
+  --red-soft: #f7e5e3;
+  --green: #2f7d4f;
+  --green-soft: #e3f1e8;
+  --shadow: 0 1px 2px rgba(20, 33, 46, 0.05), 0 8px 24px -12px rgba(20, 33, 46, 0.18);
+}
+
+.dark {
+  --bg: #0d161f;
+  --surface: #152430;
+  --surface2: #1a2c3a;
+  --ink: #e8eef2;
+  --muted: #9cadba;
+  --line: #293c4b;
+  --teal: #45b7c4;
+  --teal-strong: #6cc9d4;
+  --teal-soft: #1b3238;
+  --saffron: #f0a93f;
+  --saffron-soft: #3a2f1c;
+  --red: #e0766b;
+  --red-soft: #3a2320;
+  --green: #4caf78;
+  --green-soft: #1b3226;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Cairo', 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  touch-action: manipulation;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+select,
+textarea,
+input {
+  font-size: 16px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 8px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.anim-in {
+  animation: fadeUp 0.35s ease both;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.anim-pop {
+  animation: pop 0.35s ease both;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.anim-float {
+  animation: floaty 2.6s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+.anim-wiggle {
+  animation: wiggle 0.5s ease;
+}
